@@ -458,9 +458,12 @@ function dashWithActions() { return quickBar() + dashBeautiful(); }
 function whoName() {
   const p = S.prof || {};
   if (isChair()) return (p.name ? p.name + ' · ' : '') + 'Chairman';
-  if (p.flat_no) {
-    const x = flat(p.flat_no);
-    return (x.resident || p.name || 'Resident') + ' · Flat ' + p.flat_no;
+  // flat number comes from the profile, or from the login email (flat402@... -> 402)
+  const fromEmail = ((S.user && S.user.email) || '').match(/^flat(\d{3})@/);
+  const fno = p.flat_no || (fromEmail ? fromEmail[1] : null);
+  if (fno) {
+    const x = flat(fno);
+    return (x.resident || p.name || 'Resident') + ' · Flat ' + fno;
   }
   return (p.name || (S.user && S.user.email) || 'Member') + ' · View only';
 }
