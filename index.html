@@ -144,6 +144,7 @@ h1,h2,h3{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
 .panel-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .panel-h h3{font-size:18px}
 .panel .row:last-child{border-bottom:0}
+.hero-who{display:inline-block;margin-top:4px;font-size:14px;line-height:1.4;color:#f3f4f7;font-weight:600}
 </style>
 </head>
 <body>
@@ -623,8 +624,7 @@ function set() {
 
 function render() {
   $('month').value = month;
-  $('heroMonth').textContent = label(month) + ' · ' + whoName();
-  $('who').textContent = whoName();
+  $('heroMonth').innerHTML = esc(label(month)) + '<br><span class="hero-who">' + esc(whoName()) + '</span>';
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === view));
   $('view').innerHTML = { dash: dashWithActions, maint, exp, set }[view]();
   $('expForm').classList.toggle('hide', !(view === 'exp' && isChair()));
